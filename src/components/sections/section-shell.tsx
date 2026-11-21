@@ -1,28 +1,38 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/layout/container";
+import { Reveal } from "@/components/animations/reveal";
 import { cn } from "@/lib/utils";
 
 type SectionShellProps = {
   id: string;
+  eyebrow: string;
   title: string;
-  eyebrow?: string;
   description?: string;
   children?: ReactNode;
   className?: string;
 };
 
-export function SectionShell({ id, title, eyebrow, description, children, className }: SectionShellProps) {
+export function SectionShell({ id, eyebrow, title, description, children, className }: SectionShellProps) {
   return (
-    <section id={id} className={cn("scroll-mt-24 border-b border-border/40 section-padding", className)}>
+    <section id={id} className={cn("scroll-mt-6 bg-cream section-padding editorial-rule", className)}>
       <Container>
-        <div className="max-w-2xl">
-          {eyebrow ? (
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-accent-cyan-soft">{eyebrow}</p>
-          ) : null}
-          <h2 className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{title}</h2>
-          {description ? <p className="mt-4 text-base leading-7 text-muted sm:text-lg">{description}</p> : null}
-        </div>
-        <div className="mt-10 text-muted">{children ?? "Content coming in upcoming phases."}</div>
+        <Reveal>
+          <div className="flex flex-col gap-5 border-b border-rust/15 pb-8 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="paper-label mb-4 text-rust">{eyebrow}</p>
+              <h2 className="display-word max-w-4xl text-rust text-[clamp(2.75rem,6vw,5.5rem)]">
+                {title}
+              </h2>
+            </div>
+            {description ? (
+              <p className="max-w-md font-type text-xs uppercase leading-6 tracking-[0.1em] text-ink-soft lg:text-right">
+                {description}
+              </p>
+            ) : null}
+          </div>
+        </Reveal>
+
+        {children ? <div className="mt-12">{children}</div> : null}
       </Container>
     </section>
   );

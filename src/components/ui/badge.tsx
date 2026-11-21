@@ -2,21 +2,20 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
-  tone?: "default" | "blue" | "purple" | "cyan";
+  tone?: "default" | "rust" | "ink";
 };
 
 const tones = {
-  default: "border-border bg-white/[0.03] text-muted",
-  blue: "border-accent-blue/30 bg-accent-blue/10 text-accent-blue-soft",
-  purple: "border-accent-purple/30 bg-accent-purple/10 text-accent-purple-soft",
-  cyan: "border-accent-cyan/30 bg-accent-cyan/10 text-accent-cyan-soft",
+  default: "border-rust/20 text-ink-soft",
+  rust: "border-rust/40 text-rust",
+  ink: "border-ink/20 text-ink",
 };
 
 export function Badge({ className, tone = "default", ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-pill border px-3 py-1 text-xs font-medium tracking-wide",
+        "inline-flex items-center border px-3 py-1 font-type text-[0.62rem] uppercase tracking-[0.12em]",
         tones[tone],
         className
       )}

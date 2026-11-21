@@ -5,21 +5,18 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill font-medium transition-[transform,background-color,border-color,color,box-shadow] duration-[var(--duration-base)] ease-[var(--ease-premium)] focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-type text-xs uppercase tracking-[0.12em] transition-[transform,background-color,border-color,color] duration-200 ease-[var(--ease-editorial)] focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-[linear-gradient(135deg,var(--accent-blue),var(--accent-purple))] text-white shadow-glow-blue hover:-translate-y-0.5 hover:shadow-glow-purple",
-  secondary:
-    "glass text-foreground hover:-translate-y-0.5 hover:border-border-strong hover:bg-white/[0.06]",
-  ghost:
-    "text-muted hover:text-foreground hover:bg-white/[0.04]",
+  primary: "bg-rust text-cream-light hover:bg-rust-dark hover:-translate-y-0.5",
+  secondary: "border border-rust/30 text-rust hover:border-rust hover:-translate-y-0.5",
+  ghost: "text-ink-soft hover:text-rust",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-5 text-sm",
-  lg: "h-12 px-6 text-base",
+  sm: "h-9 px-4",
+  md: "h-11 px-5",
+  lg: "h-12 px-6",
 };
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {

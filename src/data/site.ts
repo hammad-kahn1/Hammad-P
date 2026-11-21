@@ -1,8 +1,11 @@
 export const siteConfig = {
   name: "Hammad Khan",
+  firstName: "Hammad",
+  lastName: "Khan",
   url: "https://hammad-khan-portfolio.vercel.app",
   description:
-    "Developer portfolio of Hammad Khan featuring projects in web development, backend systems, and software applications.",
+    "The portfolio of Hammad Khan — a writer, marketer, artist and full-stack engineer building expressive digital work.",
+  tagline: "A writer/marketer/artist with chutzpah.",
   links: {
     github: "https://github.com/hammad-kahn1",
     linkedin: "https://www.linkedin.com/in/hammad-khan-1b472b3b3/",
