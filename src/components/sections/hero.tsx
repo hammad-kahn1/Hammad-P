@@ -69,19 +69,47 @@ export function Hero() {
 
         <div className="relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-y-8 px-6 pb-24 pt-32 sm:px-8 sm:pt-36 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.1fr)_minmax(0,0.95fr)] lg:gap-x-2 lg:px-12 lg:pb-28 lg:pt-40">
           <div className="text-center lg:text-left">
-            <p className="paper-label mb-3 text-rust/80">
-              Hi, I&apos;m Hammad Khan.
-            </p>
             <h1
               aria-label="Hi, I'm Hammad Khan, a software engineer"
-              className="display-word text-center text-rust text-[clamp(4.25rem,11vw,9rem)] lg:text-left lg:text-[clamp(4.5rem,8.5vw,8.5rem)]"
+              className="display-word text-center text-rust text-[clamp(3.25rem,8vw,6.5rem)] leading-[0.9] lg:text-left lg:text-[clamp(3.5rem,6.5vw,6rem)]"
             >
-              <TextMaskReveal delay={0.1}>
-                <span aria-hidden="true">I AM</span>
-              </TextMaskReveal>
-              <TextMaskReveal delay={0.22}>
-                <span aria-hidden="true">{siteConfig.firstName.toUpperCase()}</span>
-              </TextMaskReveal>
+              <span aria-hidden="true" className="block overflow-hidden">
+                {"HI, I'M".split("").map((char, i) => (
+                  <motion.span
+                    key={`hi-${i}`}
+                    className="inline-block"
+                    initial={{ y: "110%", opacity: 0, rotateX: 45 }}
+                    animate={{ y: "0%", opacity: 1, rotateX: 0 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: 0.08 + i * 0.035,
+                      ease,
+                    }}
+                  >
+                    {char === " " ? "\u00A0" : char}
+                  </motion.span>
+                ))}
+              </span>
+              <span aria-hidden="true" className="block overflow-hidden">
+                {siteConfig.firstName
+                  .toUpperCase()
+                  .split("")
+                  .map((char, i) => (
+                    <motion.span
+                      key={`fn-${i}`}
+                      className="inline-block"
+                      initial={{ y: "110%", opacity: 0, rotateX: 45 }}
+                      animate={{ y: "0%", opacity: 1, rotateX: 0 }}
+                      transition={{
+                        duration: 0.65,
+                        delay: 0.32 + i * 0.04,
+                        ease,
+                      }}
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+              </span>
             </h1>
           </div>
 
@@ -130,26 +158,36 @@ export function Hero() {
 
           <div className="text-center lg:text-left">
             <motion.p
-              variants={rise}
-              initial="hidden"
-              animate="show"
-              custom={0.55}
-              className="font-type text-sm italic tracking-[0.06em] text-rust sm:text-base"
+              initial={{ opacity: 0, y: 14, letterSpacing: "0.22em" }}
+              animate={{ opacity: 1, y: 0, letterSpacing: "0.06em" }}
+              transition={{ duration: 0.85, delay: 0.55, ease }}
+              className="font-type text-sm italic text-rust sm:text-base"
             >
               ( A Software Engineer )
             </motion.p>
 
-            <motion.p
-              variants={rise}
-              initial="hidden"
-              animate="show"
-              custom={0.68}
-              className="display-word mt-1 text-rust text-[clamp(4.25rem,11vw,9rem)] lg:text-[clamp(4.5rem,8.5vw,8.5rem)]"
-            >
-              <TextMaskReveal delay={0.4}>
-                {siteConfig.lastName.toUpperCase()}
-              </TextMaskReveal>
-            </motion.p>
+            <p className="display-word mt-1 text-rust text-[clamp(4.25rem,11vw,9rem)] lg:text-[clamp(4.5rem,8.5vw,8.5rem)]">
+              <span className="block overflow-hidden">
+                {siteConfig.lastName
+                  .toUpperCase()
+                  .split("")
+                  .map((char, i) => (
+                    <motion.span
+                      key={`ln-${i}`}
+                      className="inline-block"
+                      initial={{ y: "110%", opacity: 0, rotateX: 45 }}
+                      animate={{ y: "0%", opacity: 1, rotateX: 0 }}
+                      transition={{
+                        duration: 0.65,
+                        delay: 0.62 + i * 0.045,
+                        ease,
+                      }}
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+              </span>
+            </p>
 
             <motion.p
               variants={rise}
