@@ -97,9 +97,82 @@
   .display-word {
     font-family: var(--font-anton), Impact, sans-serif;
     font-weight: 400;
-    line-height: 0.86;
-    letter-spacing: -0.025em;
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+    word-spacing: 0.14em;
     text-transform: uppercase;
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 280ms ease,
+      text-shadow 300ms ease;
+  }
+
+  .display-word:hover {
+    transform: scale(1.03) translateY(-2px);
+    text-shadow: 0 6px 22px rgba(133, 50, 38, 0.22);
+  }
+
+  h1,
+  h2,
+  h3 {
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 280ms ease;
+  }
+
+  nav a {
+    display: inline-block;
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 250ms ease,
+      text-shadow 280ms ease;
+  }
+
+  nav a:hover {
+    transform: translateY(-3px);
+    color: #853226;
+    text-shadow: 0 4px 14px rgba(133, 50, 38, 0.28);
+  }
+
+  a {
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 250ms ease,
+      opacity 250ms ease;
+  }
+
+  button,
+  [role="button"] {
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 280ms ease,
+      background-color 250ms ease,
+      color 250ms ease;
+  }
+
+  button:hover,
+  [role="button"]:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 12px 24px -6px rgba(133, 50, 38, 0.28);
+  }
+
+  button:active,
+  [role="button"]:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+
+  #projects article {
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 320ms ease;
+    border-radius: 4px;
+  }
+
+  #projects article:hover {
+    transform: translateY(-6px) scale(1.012);
+    box-shadow: 0 18px 36px -14px rgba(133, 50, 38, 0.18);
+  }
+
+  img {
+    transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  img:hover {
+    transform: scale(1.04);
   }
 
   .section-padding {

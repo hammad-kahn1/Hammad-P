@@ -26,14 +26,14 @@ const rise = {
 
 const sketchPaths = [
   {
-    d: "M 92 590 C 62 470, 58 290, 108 168 C 148 72, 212 46, 260 46 C 308 46, 372 72, 412 168 C 462 290, 458 470, 428 590",
+    d: "M 118 665 C 108 580, 96 495, 94 420 C 92 340, 108 265, 146 232 C 166 214, 178 202, 180 182 C 182 166, 152 146, 150 112 C 148 68, 178 44, 214 44 C 252 44, 282 68, 280 112 C 278 146, 254 166, 258 182 C 264 204, 304 214, 336 244 C 372 278, 384 350, 380 430 C 376 505, 362 585, 346 665",
     delay: 0.45,
-    opacity: 0.35,
+    opacity: 0.5,
   },
   {
-    d: "M 72 605 C 38 475, 34 280, 90 148 C 134 46, 206 20, 260 20 C 314 20, 386 46, 430 148 C 486 280, 482 475, 448 605",
+    d: "M 102 668 C 92 580, 80 492, 78 416 C 76 332, 94 254, 134 218 C 154 200, 166 188, 168 170 C 170 154, 138 134, 136 102 C 134 54, 170 28, 214 28 C 260 28, 296 54, 294 102 C 292 134, 268 154, 272 170 C 278 190, 318 202, 350 232 C 388 268, 400 344, 396 426 C 392 504, 378 585, 362 668",
     delay: 0.65,
-    opacity: 0.2,
+    opacity: 0.25,
   },
 ];
 
@@ -91,8 +91,7 @@ export function Hero() {
                 ))}
               </span>
               <span aria-hidden="true" className="block overflow-hidden">
-                {siteConfig.firstName
-                  .toUpperCase()
+                {`${siteConfig.firstName.toUpperCase()} ${siteConfig.lastName.toUpperCase()}`
                   .split("")
                   .map((char, i) => (
                     <motion.span
@@ -102,11 +101,11 @@ export function Hero() {
                       animate={{ y: "0%", opacity: 1, rotateX: 0 }}
                       transition={{
                         duration: 0.65,
-                        delay: 0.32 + i * 0.04,
+                        delay: 0.32 + i * 0.035,
                         ease,
                       }}
                     >
-                      {char}
+                      {char === " " ? "\u00A0" : char}
                     </motion.span>
                   ))}
               </span>
@@ -124,6 +123,7 @@ export function Hero() {
               <div className="relative mx-auto aspect-[3/4] w-full">
                 <motion.svg
                   viewBox="0 0 520 680"
+                  preserveAspectRatio="xMidYMid meet"
                   className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible"
                   aria-hidden="true"
                 >
@@ -165,29 +165,6 @@ export function Hero() {
             >
               ( A Software Engineer )
             </motion.p>
-
-            <p className="display-word mt-1 text-rust text-[clamp(4.25rem,11vw,9rem)] lg:text-[clamp(4.5rem,8.5vw,8.5rem)]">
-              <span className="block overflow-hidden">
-                {siteConfig.lastName
-                  .toUpperCase()
-                  .split("")
-                  .map((char, i) => (
-                    <motion.span
-                      key={`ln-${i}`}
-                      className="inline-block"
-                      initial={{ y: "110%", opacity: 0, rotateX: 45 }}
-                      animate={{ y: "0%", opacity: 1, rotateX: 0 }}
-                      transition={{
-                        duration: 0.65,
-                        delay: 0.62 + i * 0.045,
-                        ease,
-                      }}
-                    >
-                      {char}
-                    </motion.span>
-                  ))}
-              </span>
-            </p>
 
             <motion.p
               variants={rise}
