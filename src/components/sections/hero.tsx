@@ -12,6 +12,7 @@ import {
   Tilt3D,
 } from "@/components/animations/reveal";
 import { siteConfig } from "@/data/site";
+import { AiWalkthrough } from "@/components/sections/ai-walkthrough";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -221,6 +222,7 @@ export function Hero() {
           </Link>
           <span className="paper-label text-rust/70">01 / 06</span>
         </motion.div>
+        <AiWalkthrough />
       </div>
     </section>
   );
