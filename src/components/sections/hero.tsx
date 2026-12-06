@@ -1,11 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
+import {
+  ScrollProgress,
+  TextMaskReveal,
+  Tilt3D,
+} from "@/components/animations/reveal";
 import { siteConfig } from "@/data/site";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -20,21 +25,35 @@ const rise = {
 };
 
 const sketchPaths = [
-  { d: "M132 250c-34 32-52 82-43 132 8 45 38 79 75 100", delay: 0.65 },
-  { d: "M388 250c34 32 52 82 43 132-8 45-38 79-75 100", delay: 0.8 },
-  { d: "M91 510c-16 40-18 91-9 140", delay: 0.95 },
-  { d: "M429 510c16 40 18 91 9 140", delay: 1.05 },
-  { d: "M187 619c39 20 82 30 129 30 45 0 88-10 126-29", delay: 1.15 },
-  { d: "M217 126c-15-18-35-27-55-26", delay: 0.55 },
-  { d: "M303 92c4-14 12-25 24-32", delay: 0.6 },
-  { d: "M390 126c15-18 35-27 55-26", delay: 0.65 },
+  {
+    d: "M 92 590 C 62 470, 58 290, 108 168 C 148 72, 212 46, 260 46 C 308 46, 372 72, 412 168 C 462 290, 458 470, 428 590",
+    delay: 0.45,
+    opacity: 0.35,
+  },
+  {
+    d: "M 72 605 C 38 475, 34 280, 90 148 C 134 46, 206 20, 260 20 C 314 20, 386 46, 430 148 C 486 280, 482 475, 448 605",
+    delay: 0.65,
+    opacity: 0.2,
+  },
 ];
 
 export function Hero() {
-  const [portraitSrc, setPortraitSrc] = useState("/images/portrait.jpg");
+  const [portraitSrc, setPortraitSrc] = useState("/images/portrait.png");
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
 
   return (
-    <section id="home" className="bg-rust px-2 py-2 sm:px-4 sm:py-4 lg:px-6 lg:py-6">
+    <section
+      ref={sectionRef}
+      id="home"
+      className="bg-rust px-2 py-2 sm:px-4 sm:py-4 lg:px-6 lg:py-6"
+    >
+      <ScrollProgress />
       <div className="paper-panel relative min-h-[calc(100svh-1rem)] overflow-hidden sm:min-h-[calc(100svh-2rem)] lg:min-h-[calc(100svh-3rem)]">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.035]"
@@ -49,56 +68,64 @@ export function Hero() {
         <Navbar />
 
         <div className="relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-y-8 px-6 pb-24 pt-32 sm:px-8 sm:pt-36 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.1fr)_minmax(0,0.95fr)] lg:gap-x-2 lg:px-12 lg:pb-28 lg:pt-40">
-          <motion.h1
-            variants={rise}
-            initial="hidden"
-            animate="show"
-            custom={0.15}
-            aria-label="Hello, meet Hammad Khan"
-            className="display-word text-center text-rust text-[clamp(4.25rem,11vw,9rem)] lg:text-left lg:text-[clamp(4.5rem,8.5vw,8.5rem)]"
-          >
-            <span aria-hidden="true" className="block">HELLO</span>
-            <span aria-hidden="true" className="block">MEET</span>
-          </motion.h1>
+          <div className="text-center lg:text-left">
+            <p className="paper-label mb-3 text-rust/80">
+              Hi, I&apos;m Hammad Khan.
+            </p>
+            <h1
+              aria-label="Hi, I'm Hammad Khan, a software engineer"
+              className="display-word text-center text-rust text-[clamp(4.25rem,11vw,9rem)] lg:text-left lg:text-[clamp(4.5rem,8.5vw,8.5rem)]"
+            >
+              <TextMaskReveal delay={0.1}>
+                <span aria-hidden="true">I AM</span>
+              </TextMaskReveal>
+              <TextMaskReveal delay={0.22}>
+                <span aria-hidden="true">{siteConfig.firstName.toUpperCase()}</span>
+              </TextMaskReveal>
+            </h1>
+          </div>
 
           <motion.div
             initial={{ opacity: 0, y: 26, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.35, ease }}
+            style={{ y: portraitY, scale: portraitScale }}
             className="relative mx-auto w-full max-w-[26rem] sm:max-w-[30rem] lg:max-w-[34rem]"
           >
-            <div className="relative mx-auto aspect-[3/4] w-full">
-              <Image
-                src={portraitSrc}
-                alt="Portrait of Hammad Khan"
-                width={900}
-                height={1200}
-                unoptimized
-                onError={() => setPortraitSrc("/images/portrait-placeholder.svg")}
-                className="portrait-fade h-full w-full select-none object-contain mix-blend-multiply"
-                priority
-              />
+            <Tilt3D intensity={12}>
+              <div className="relative mx-auto aspect-[3/4] w-full">
+                <motion.svg
+                  viewBox="0 0 520 680"
+                  className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible"
+                  aria-hidden="true"
+                >
+                  {sketchPaths.map((path) => (
+                    <motion.path
+                      key={path.d}
+                      d={path.d}
+                      className="sketch-stroke"
+                      strokeWidth={1.6}
+                      opacity={path.opacity}
+                      vectorEffect="non-scaling-stroke"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: path.opacity }}
+                      transition={{ duration: 1.25, delay: path.delay, ease }}
+                    />
+                  ))}
+                </motion.svg>
 
-              <motion.svg
-                viewBox="0 0 520 680"
-                className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
-                aria-hidden="true"
-              >
-                {sketchPaths.map((path) => (
-                  <motion.path
-                    key={path.d}
-                    d={path.d}
-                    className="sketch-stroke"
-                    strokeWidth={1.8}
-                    opacity={0.55}
-                    vectorEffect="non-scaling-stroke"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 0.55 }}
-                    transition={{ duration: 1.1, delay: path.delay, ease }}
-                  />
-                ))}
-              </motion.svg>
-            </div>
+                <Image
+                  src={portraitSrc}
+                  alt="Portrait of Hammad Khan"
+                  width={900}
+                  height={1200}
+                  unoptimized
+                  onError={() => setPortraitSrc("/images/portrait-placeholder.svg")}
+                  className="portrait-fade relative z-10 h-full w-full select-none object-contain drop-shadow-[0_0_2px_#853226] drop-shadow-[0_0_1px_#853226]"
+                  priority
+                />
+              </div>
+            </Tilt3D>
           </motion.div>
 
           <div className="text-center lg:text-left">
@@ -109,7 +136,7 @@ export function Hero() {
               custom={0.55}
               className="font-type text-sm italic tracking-[0.06em] text-rust sm:text-base"
             >
-              {`{ ${siteConfig.firstName} }`}
+              ( A Software Engineer )
             </motion.p>
 
             <motion.p
@@ -119,7 +146,9 @@ export function Hero() {
               custom={0.68}
               className="display-word mt-1 text-rust text-[clamp(4.25rem,11vw,9rem)] lg:text-[clamp(4.5rem,8.5vw,8.5rem)]"
             >
-              {siteConfig.lastName.toUpperCase()}
+              <TextMaskReveal delay={0.4}>
+                {siteConfig.lastName.toUpperCase()}
+              </TextMaskReveal>
             </motion.p>
 
             <motion.p
@@ -129,7 +158,7 @@ export function Hero() {
               custom={0.82}
               className="mx-auto mt-5 max-w-[20rem] font-type text-[0.62rem] uppercase leading-5 tracking-[0.12em] text-ink-soft sm:text-xs lg:mx-0"
             >
-              A writer/marketer/artist with chutzpah.
+              Building scalable systems &amp; thoughtful digital experiences.
             </motion.p>
 
             <motion.div
