@@ -35,8 +35,8 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           <motion.span
-            whileHover={{ scale: 1.18, rotate: -10 }}
-            transition={{ type: "spring", stiffness: 320, damping: 14 }}
+            whileHover={{ scale: 1.08, rotate: -4 }}
+            transition={{ type: "spring", stiffness: 260, damping: 22 }}
             className="text-rust"
             role="img"
             aria-label="Made with heart"
@@ -63,11 +63,11 @@ export function Navbar() {
         {open ? (
           <motion.div
             id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-rust/15 bg-cream-light/95 backdrop-blur-sm lg:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="border-t border-rust/15 bg-cream-light/95 backdrop-blur-sm lg:hidden"
           >
             <nav className="mx-auto flex w-full max-w-[1400px] flex-col px-5 py-3 sm:px-8" aria-label="Mobile">
               {siteConfig.navItems.slice(1).map((item) => (

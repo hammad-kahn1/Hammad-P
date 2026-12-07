@@ -31,7 +31,7 @@ export function Footer() {
           >
             LinkedIn
           </a>
-          <Link href="#home" className="paper-label text-rust transition-all hover:tracking-[0.2em]">
+          <Link href="#home" className="paper-label text-rust transition-colors">
             Back to top ↑
           </Link>
         </div>

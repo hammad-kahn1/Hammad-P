@@ -35,35 +35,54 @@ export function CatCursor() {
     let facing = 1;
     let phase = 0;
     let rafId = 0;
+    let blinkInterval = 0;
+    let blinkTimeout = 0;
+    let hasPointer = false;
 
     const handleMove = (e: MouseEvent) => {
       targetX = e.clientX + 16;
       targetY = e.clientY + 16;
+      if (!hasPointer) {
+        posX = targetX;
+        posY = targetY;
+        hasPointer = true;
+      }
       setVisible(true);
 
       const target = e.target as HTMLElement | null;
       const interactive = target?.closest(
         "a, button, [role='button'], input, textarea",
       );
-      setHovering(Boolean(interactive));
+      const nextHovering = Boolean(interactive);
+      setHovering((current) => current === nextHovering ? current : nextHovering);
+      if (!blinkInterval) {
+        blinkInterval = window.setInterval(() => {
+          setBlinking(true);
+          blinkTimeout = window.setTimeout(() => setBlinking(false), 140);
+        }, 3600);
+      }
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
     };
 
-    const handleLeave = () => setVisible(false);
-    const handleEnter = () => setVisible(true);
-
-    const blinkInterval = window.setInterval(() => {
-      setBlinking(true);
-      window.setTimeout(() => setBlinking(false), 140);
-    }, 3600);
+    const handleLeave = () => {
+      hasPointer = false;
+      setVisible(false);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = 0;
+      if (blinkInterval) window.clearInterval(blinkInterval);
+      if (blinkTimeout) window.clearTimeout(blinkTimeout);
+      blinkInterval = 0;
+      blinkTimeout = 0;
+      setBlinking(false);
+    };
 
     const tick = (time: number) => {
       const dx = targetX - posX;
       const dy = targetY - posY;
       const dist = Math.hypot(dx, dy);
 
-      // Smooth acceleration & deceleration
-      posX += dx * 0.11;
-      posY += dy * 0.11;
+      posX += dx * 0.16;
+      posY += dy * 0.16;
 
       if (Math.abs(dx) > 1.5) {
         facing = dx > 0 ? 1 : -1;
@@ -71,8 +90,7 @@ export function CatCursor() {
 
       const isMoving = dist > 2.2;
       const isRunning = dist > 26;
-      const speedFactor = isMoving ? (isRunning ? 0.28 : 0.15) : 0.03;
-      phase += speedFactor;
+      phase += isMoving ? (isRunning ? 0.28 : 0.15) : 0;
 
       if (containerRef.current) {
         containerRef.current.style.transform = `translate3d(${posX}px, ${posY}px, 0) scaleX(${facing})`;
@@ -103,7 +121,7 @@ export function CatCursor() {
 
       // Tail sway
       if (tailRef.current) {
-        const tailAngle = Math.sin(time * 0.005) * (isMoving ? 14 : 8);
+        const tailAngle = isMoving ? Math.sin(time * 0.005) * 14 : 0;
         tailRef.current.style.transform = `rotate(${tailAngle}deg)`;
       }
 
@@ -113,20 +131,27 @@ export function CatCursor() {
         headRef.current.style.transform = `rotate(${headTilt}deg)`;
       }
 
-      rafId = window.requestAnimationFrame(tick);
+      if (dist > 0.8) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        posX = targetX;
+        posY = targetY;
+        if (containerRef.current) {
+          containerRef.current.style.transform = `translate3d(${posX}px, ${posY}px, 0) scaleX(${facing})`;
+        }
+        rafId = 0;
+      }
     };
 
     window.addEventListener("mousemove", handleMove, { passive: true });
     document.addEventListener("mouseleave", handleLeave);
-    document.addEventListener("mouseenter", handleEnter);
-    rafId = window.requestAnimationFrame(tick);
 
     return () => {
       window.removeEventListener("mousemove", handleMove);
       document.removeEventListener("mouseleave", handleLeave);
-      document.removeEventListener("mouseenter", handleEnter);
-      window.cancelAnimationFrame(rafId);
-      window.clearInterval(blinkInterval);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (blinkInterval) window.clearInterval(blinkInterval);
+      if (blinkTimeout) window.clearTimeout(blinkTimeout);
     };
   }, []);
 

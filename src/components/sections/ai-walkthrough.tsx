@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, BriefcaseBusiness, Code2, Compass, MessageCircle, Search, Sparkles, X } from "lucide-react";
 import { projects, skillGroups } from "@/data/portfolio";
 
@@ -39,30 +39,34 @@ function findResults(query: string): Result[] {
   }));
 }
 
-export function AiWalkthrough() {
-  const [reduceMotion, setReduceMotion] = useState(false);
-  const [open, setOpen] = useState(true);
+export function AiWalkthrough({ initiallyOpen = true }: { initiallyOpen?: boolean }) {
+  const prefersReducedMotion = useReducedMotion() ?? false;
+  const [reduceMotion, setReduceMotion] = useState(prefersReducedMotion);
+  const [open, setOpen] = useState(initiallyOpen);
   const [launcherOpen, setLauncherOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [submittedQuery, setSubmittedQuery] = useState("");
+  const [submittedQuery, setSubmittedQuery] = useState(
+    prefersReducedMotion ? "Show me Hammad's work" : "",
+  );
   const [thinking, setThinking] = useState(false);
-  const [intro, setIntro] = useState(true);
+  const [intro, setIntro] = useState(!prefersReducedMotion);
   const results = useMemo(() => submittedQuery ? findResults(submittedQuery) : [], [submittedQuery]);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncPreference = () => setReduceMotion(preference.matches);
-    syncPreference();
+    const syncPreference = (event: MediaQueryListEvent) => {
+      setReduceMotion(event.matches);
+      if (event.matches) {
+        setSubmittedQuery("Show me Hammad's work");
+        setIntro(false);
+      }
+    };
     preference.addEventListener("change", syncPreference);
     return () => preference.removeEventListener("change", syncPreference);
   }, []);
 
   useEffect(() => {
-    if (reduceMotion) {
-      setSubmittedQuery("Show me Hammad's work");
-      setIntro(false);
-      return;
-    }
+    if (reduceMotion) return;
     const timer = window.setTimeout(() => {
       setSubmittedQuery("Show me Hammad's work");
     }, 3600);
@@ -159,7 +163,7 @@ export function AiWalkthrough() {
           {launcherOpen ? <X size={20} /> : open ? <Sparkles size={20} /> : <MessageCircle size={20} />}
         </button>
       </div>
-      <button className="ai-skip" type="button" onClick={skip}>Skip walkthrough</button>
+      {open && <button className="ai-skip" type="button" onClick={skip}>Skip walkthrough</button>}
     </div>
   );
 }
