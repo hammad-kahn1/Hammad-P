@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/animations/reveal";
+import { CurvedReveal } from "@/components/animations";
 import { SectionShell } from "@/components/sections/section-shell";
 import { experiences } from "@/data/portfolio";
 
@@ -15,21 +15,41 @@ export function Journey() {
 
         <div className="space-y-12">
           {experiences.map((item, index) => (
-            <Reveal key={item.id} delay={index * 0.08}>
-              <article className="relative grid gap-5 border-t border-rust/20 pt-7 sm:grid-cols-[auto_1fr] sm:gap-8 sm:border-t-0 sm:pt-0">
+            <CurvedReveal
+              key={item.id}
+              axis="vertical"
+              curve="custom"
+              delay={index * 0.08}
+            >
+              <article
+                className="relative grid gap-5 border-t border-rust/20 pt-7 sm:grid-cols-[auto_1fr] sm:gap-8 sm:border-t-0 sm:pt-0"
+                style={{
+                  transition: `transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1)`,
+                }}
+              >
                 <div className="hidden sm:block">
                   <span className="relative z-10 flex h-4 w-4 items-center justify-center rounded-full border border-rust bg-cream">
                     <span className="h-1.5 w-1.5 rounded-full bg-rust" />
                   </span>
                 </div>
 
-                <div className="grid gap-6 lg:grid-cols-[0.7fr_1.3fr]">
-                  <div>
+                <div
+                  className="grid gap-6 lg:grid-cols-[0.7fr_1.3fr] sm:grid-cols-full"
+                  style={{
+                    transition: `transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.${index * 2}ms, opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.${index * 2}ms`,
+                  }}
+                >
+                  <div
+                    style={{
+                      transition: `transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.${index * 2 + 1}ms, opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.${index * 2 + 1}ms`,
+                    }}
+                  >
                     <p className="paper-label text-rust">{item.period}</p>
                     <p className="mt-2 font-type text-[0.65rem] uppercase tracking-[0.12em] text-ink-soft">
                       {item.type} / {item.location}
                     </p>
                   </div>
+
                   <div>
                     <h3 className="display-word text-rust text-[clamp(1.75rem,3vw,2.75rem)]">
                       {item.role}
@@ -42,7 +62,10 @@ export function Journey() {
                     </p>
                     <ul className="mt-5 flex flex-wrap gap-2">
                       {item.technologies.map((tech) => (
-                        <li key={tech} className="border border-rust/20 px-2.5 py-1 font-type text-[0.62rem] uppercase tracking-[0.08em] text-rust">
+                        <li
+                          key={tech}
+                          className="border border-rust/20 px-2.5 py-1 font-type text-[0.62rem] uppercase tracking-[0.08em] text-rust"
+                        >
                           {tech}
                         </li>
                       ))}
@@ -50,7 +73,7 @@ export function Journey() {
                   </div>
                 </div>
               </article>
-            </Reveal>
+            </CurvedReveal>
           ))}
         </div>
       </div>

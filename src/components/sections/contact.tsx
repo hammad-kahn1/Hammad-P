@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Reveal } from "@/components/animations/reveal";
+import { CurvedReveal } from "@/components/animations";
 import { SectionShell } from "@/components/sections/section-shell";
 import { siteConfig } from "@/data/site";
 
@@ -11,7 +11,7 @@ export function Contact() {
       title="Let’s make something worth reading."
       description="Direct links from this portfolio — no forms, no middlemen."
     >
-      <Reveal>
+      <CurvedReveal axis="vertical" curve="custom">
         <div className="grid gap-10 border border-rust/25 bg-cream-light p-7 sm:p-10 lg:grid-cols-[1.2fr_0.8fr] lg:p-14">
           <div>
             <p className="paper-label text-rust">Open for conversations</p>
@@ -51,7 +51,7 @@ export function Contact() {
             </Link>
           </div>
         </div>
-      </Reveal>
+      </CurvedReveal>
     </SectionShell>
   );
 }

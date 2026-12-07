@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/animations/reveal";
+import { CurvedReveal } from "@/components/animations";
 import { SectionShell } from "@/components/sections/section-shell";
 import { siteConfig } from "@/data/site";
 import { skillGroups } from "@/data/portfolio";
@@ -17,7 +17,11 @@ export function About() {
     >
       <div>
         <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-          <Reveal>
+          <CurvedReveal
+            axis="vertical"
+            curve="custom"
+            delay={0.12}
+          >
             <p className="font-type text-lg leading-8 text-ink sm:text-xl sm:leading-9">
               Hello — I&apos;m {siteConfig.name}. I work at the intersection of writing,
               marketing, design and engineering, building digital work that is clear,
@@ -56,23 +60,30 @@ export function About() {
                 </p>
               </div>
             </div>
-          </Reveal>
+          </CurvedReveal>
 
-          <Reveal delay={0.12}>
+          <CurvedReveal
+            delay={0.18}
+            axis="vertical"
+            curve="custom"
+          >
             <div className="border border-rust/20 bg-cream-light p-6 sm:p-8">
               <p className="paper-label mb-6 text-rust">Relevant skills</p>
               <ul className="flex flex-wrap gap-2">
-                {allSkills.map((skill) => (
+                {allSkills.map((skill, i) => (
                   <li
                     key={skill}
                     className="border border-rust/25 px-3 py-2 font-type text-[0.65rem] uppercase tracking-[0.1em] text-ink-soft"
+                    style={{
+                      transition: `transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.${i * 2}ms`,
+                    }}
                   >
                     {skill}
                   </li>
                 ))}
               </ul>
             </div>
-          </Reveal>
+          </CurvedReveal>
         </div>
       </div>
     </SectionShell>

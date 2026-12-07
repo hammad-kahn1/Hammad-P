@@ -10,7 +10,8 @@ import {
   ScrollProgress,
   TextMaskReveal,
   Tilt3D,
-} from "@/components/animations/reveal";
+  CurvedReveal,
+} from "@/components/animations";
 import { siteConfig } from "@/data/site";
 import { AiWalkthrough } from "@/components/sections/ai-walkthrough";
 
@@ -45,8 +46,9 @@ export function Hero() {
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 80]);
   const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
+  const portraitRotate = useTransform(scrollYProgress, [0, 1], [-3, 3]);
 
   return (
     <section
@@ -114,10 +116,14 @@ export function Hero() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 26, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            initial={{ opacity: 0, y: 26, scale: 0.97, rotate: 3 }}
+            animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
             transition={{ duration: 0.9, delay: 0.35, ease }}
-            style={{ y: portraitY, scale: portraitScale }}
+            style={{
+              y: portraitY,
+              scale: portraitScale,
+              rotate: portraitRotate,
+            }}
             className="relative mx-auto w-full max-w-[26rem] sm:max-w-[30rem] lg:max-w-[34rem]"
           >
             <Tilt3D intensity={12}>
@@ -157,55 +163,59 @@ export function Hero() {
             </Tilt3D>
           </motion.div>
 
-          <div className="text-center lg:text-left">
-            <motion.p
-              initial={{ opacity: 0, y: 14, letterSpacing: "0.22em" }}
-              animate={{ opacity: 1, y: 0, letterSpacing: "0.06em" }}
-              transition={{ duration: 0.85, delay: 0.55, ease }}
-              className="font-type text-sm italic text-rust sm:text-base"
-            >
-              ( A Software Engineer )
-            </motion.p>
-
-            <motion.p
-              variants={rise}
-              initial="hidden"
-              animate="show"
-              custom={0.82}
-              className="mx-auto mt-5 max-w-[20rem] font-type text-[0.62rem] uppercase leading-5 tracking-[0.12em] text-ink-soft sm:text-xs lg:mx-0"
-            >
-              Building scalable systems &amp; thoughtful digital experiences.
-            </motion.p>
-
-            <motion.div
-              variants={rise}
-              initial="hidden"
-              animate="show"
-              custom={0.94}
-              className="mt-7 flex flex-wrap items-center justify-center gap-4 lg:justify-start"
-            >
-              <Link
-                href="#projects"
-                className="paper-label border-b border-rust pb-1 text-rust transition-all hover:tracking-[0.22em]"
+          <CurvedReveal
+            axis="vertical"
+            curve="custom"
+            delay={0.5}
+            className="text-center lg:text-left"
+          >
+            <div className="space-y-6">
+              <motion.p
+                initial={{ opacity: 0, y: 14, letterSpacing: "0.22em" }}
+                animate={{ opacity: 1, y: 0, letterSpacing: "0.06em" }}
+                transition={{ duration: 0.85, delay: 0.55, ease }}
+                className="font-type text-sm italic text-rust sm:text-base"
               >
-                See the work
-              </Link>
-              <Link
-                href={siteConfig.links.github}
-                target="_blank"
-                rel="noreferrer"
-                className="paper-label text-ink-soft transition-colors hover:text-rust"
+                ( A Software Engineer )
+              </motion.p>
+
+              <motion.p
+                variants={rise}
+                initial="hidden"
+                animate="show"
+                custom={0.82}
+                className="mx-auto mt-5 max-w-[20rem] font-type text-[0.62rem] uppercase leading-5 tracking-[0.12em] text-ink-soft sm:text-xs lg:mx-0"
               >
-                GitHub ↗
-              </Link>
-            </motion.div>
-          </div>
+                Building scalable systems &amp; thoughtful digital experiences.
+              </motion.p>
+
+              <motion.div
+                variants={rise}
+                initial="hidden"
+                animate="show"
+                custom={0.94}
+                className="mt-7 flex flex-wrap items-center justify-center gap-4 lg:justify-start"
+              >
+                <Link
+                  href="#projects"
+                  className="paper-label border-b border-rust pb-1 text-rust transition-all hover:tracking-[0.22em]"
+                >
+                  See the work
+                </Link>
+                <Link
+                  href={siteConfig.links.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="paper-label text-ink-soft transition-colors hover:text-rust"
+                >
+                  GitHub ↗
+                </Link>
+              </motion.div>
+            </div>
+          </CurvedReveal>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.3, duration: 0.6 }}
+        <div
           className="absolute inset-x-0 bottom-5 z-10 mx-auto flex w-full max-w-[1400px] items-center justify-between px-6 sm:px-8 lg:px-12"
         >
           <Link
@@ -221,7 +231,8 @@ export function Hero() {
             </motion.span>
           </Link>
           <span className="paper-label text-rust/70">01 / 06</span>
-        </motion.div>
+        </div>
+
         <AiWalkthrough />
       </div>
     </section>
