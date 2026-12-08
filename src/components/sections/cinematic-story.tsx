@@ -296,9 +296,8 @@ export function CinematicStory() {
                     <article className="cinema-timeline-item" key={item.id}>
                       <span className="cinema-timeline-index">0{index + 1}</span>
                       <div>
-                        <p className="paper-label text-rust">{item.period}</p>
                         <h3>{item.role}</h3>
-                        <p>{item.organization}</p>
+                        <p>{item.description}</p>
                       </div>
                     </article>
                   ))}

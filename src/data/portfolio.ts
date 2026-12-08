@@ -11,12 +11,7 @@ export type Project = {
 export type ExperienceItem = {
   id: string;
   role: string;
-  organization: string;
-  period: string;
-  location: string;
-  type: "Work" | "Education";
   description: string;
-  technologies: string[];
 };
 
 export type SkillGroup = {
@@ -81,37 +76,22 @@ export const projects: Project[] = [
 
 export const experiences: ExperienceItem[] = [
   {
-    id: "independent-engineer",
-    role: "Full-Stack Software Engineer",
-    organization: "Independent Engineering & Client Solutions",
-    period: "2024 — Present",
-    location: "Remote",
-    type: "Work",
+    id: "software-engineering",
+    role: "Software Engineering Student",
     description:
-      "Engineering bespoke web applications, reactive SaaS platforms and AI-powered automation workflows for international clients.",
-    technologies: ["Astro", "React", "Node.js", "Python", "TailwindCSS", "MongoDB"],
+      "Developing a foundation in software engineering, computer science and problem-solving.",
   },
   {
-    id: "ml-fellow",
-    role: "AI / ML Engineering Fellow",
-    organization: "Applied Machine Learning & Deep Learning Labs",
-    period: "2023 — 2024",
-    location: "Hybrid",
-    type: "Work",
+    id: "independent-developer",
+    role: "Independent Developer",
     description:
-      "Researched and trained predictive supervised models and deep neural networks on specialized healthcare and tabular datasets.",
-    technologies: ["Python", "PyTorch", "Scikit-Learn", "Pandas", "FastAPI"],
+      "Building full-stack applications, practical tools and thoughtful digital experiences.",
   },
   {
-    id: "cs-degree",
-    role: "Bachelor of Science in Computer Science",
-    organization: "University Academic Excellence",
-    period: "2021 — 2025",
-    location: "On-Campus",
-    type: "Education",
+    id: "ai-creative-technology",
+    role: "AI & Creative Technology",
     description:
-      "Core coursework in algorithms, data structures, operating systems, database management systems and artificial intelligence.",
-    technologies: ["C++", "Data Structures", "Algorithms", "Distributed Systems"],
+      "Exploring AI, machine learning and intelligent applications through hands-on projects.",
   },
 ];
 
