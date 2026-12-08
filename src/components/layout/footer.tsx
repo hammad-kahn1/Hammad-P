@@ -10,7 +10,7 @@ export function Footer() {
         <div>
           <p className="display-word text-rust text-2xl">HAMMAD KHAN</p>
           <p className="paper-label mt-2 text-ink-soft">
-            © {currentYear} — Writer / Marketer / Artist
+            © {currentYear} — Software Engineer
           </p>
         </div>
 

@@ -7,8 +7,8 @@ export function Skills() {
     <SectionShell
       id="skills"
       eyebrow="04 / Capabilities"
-      title="What I bring to the table."
-      description="Tools and disciplines used across the work shown here."
+      title="Different Tools. One Point of View."
+      description="Creative and technical disciplines working toward useful, meaningful systems."
     >
       <div className="grid gap-x-10 gap-y-14 md:grid-cols-2">
         {skillGroups.map((group, index) => (

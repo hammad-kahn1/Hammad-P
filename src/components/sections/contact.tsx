@@ -8,8 +8,8 @@ export function Contact() {
     <SectionShell
       id="contact"
       eyebrow="05 / Contact"
-      title="Let’s make something worth reading."
-      description="Direct links from this portfolio — no forms, no middlemen."
+      title="Let's Make It Matter."
+      description="Start a conversation about a problem, idea or possibility."
     >
       <CurvedReveal axis="vertical" curve="custom">
         <div className="grid gap-10 border border-rust/25 bg-cream-light p-7 sm:p-10 lg:grid-cols-[1.2fr_0.8fr] lg:p-14">

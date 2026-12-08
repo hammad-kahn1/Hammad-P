@@ -8,8 +8,8 @@ export function Projects() {
     <SectionShell
       id="projects"
       eyebrow="02 / Selected work"
-      title="Work with a point of view."
-      description="A small selection of projects already documented in this portfolio."
+      title="Built to Mean Something."
+      description="Purposeful software, thoughtful experiences and intelligent solutions."
     >
       <div className="space-y-16 lg:space-y-24">
         {projects.map((project, index) => (

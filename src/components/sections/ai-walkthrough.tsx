@@ -119,7 +119,7 @@ export function AiWalkthrough({ initiallyOpen = true }: { initiallyOpen?: boolea
             {intro && <motion.div className="ai-message ai-greeting" initial={reduceMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
               <span className="paper-label text-rust">A greeting from Hammad</span>
               <p>Assalamu Alaikum! I&apos;m Hammad Khan.</p>
-              <span className="ai-greeting-note">Welcome. Ask me about my work, design, or development.</span>
+              <span className="ai-greeting-note">Explore the work, skills and thinking behind the portfolio.</span>
             </motion.div>}
             {submittedQuery && <div className="ai-message ai-user-message">{submittedQuery}</div>}
             {thinking && <div className="ai-thinking" role="status"><Sparkles size={15} /> Thinking<span className="ai-dots">…</span></div>}

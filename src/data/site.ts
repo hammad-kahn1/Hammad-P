@@ -4,8 +4,8 @@ export const siteConfig = {
   lastName: "Khan",
   url: "https://hammad-khan-portfolio.vercel.app",
   description:
-    "The portfolio of Hammad Khan — a software engineer building scalable systems, AI-powered tools, and thoughtful digital experiences.",
-  tagline: "Building scalable systems & thoughtful digital experiences.",
+    "The portfolio of Hammad Khan — a software engineer creating scalable systems, thoughtful design, and intelligent digital experiences.",
+  tagline: "Engineering Thoughtful Systems. Crafting Meaningful Experiences.",
   links: {
     github: "https://github.com/hammad-kahn1",
     linkedin: "https://www.linkedin.com/in/hammad-khan-1b472b3b3/",

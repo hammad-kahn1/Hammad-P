@@ -12,8 +12,8 @@ export function About() {
     <SectionShell
       id="about"
       eyebrow="01 / About"
-      title="Words, systems & a little chutzpah."
-      description="An introduction to the person behind the work."
+      title="A Little Code. A Lot of Intent."
+      description="Software engineering, creative thinking and purposeful execution."
     >
       <div>
         <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
@@ -23,9 +23,9 @@ export function About() {
             delay={0.12}
           >
             <p className="font-type text-lg leading-8 text-ink sm:text-xl sm:leading-9">
-              Hello — I&apos;m {siteConfig.name}. I work at the intersection of writing,
-              marketing, design and engineering, building digital work that is clear,
-              expressive and technically considered.
+              Hello — I&apos;m {siteConfig.name}. I combine software engineering,
+              creative thinking and AI to build clear, scalable systems and thoughtful
+              digital experiences.
             </p>
             <div className="mt-10 grid gap-8 sm:grid-cols-2">
               <div className="editorial-rule pt-6">

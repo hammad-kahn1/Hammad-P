@@ -27,25 +27,25 @@ const courier = Courier_Prime({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Writer, Marketer, Artist`,
+    default: `${siteConfig.name} | Software Engineer`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   applicationName: `${siteConfig.name} Portfolio`,
   authors: [{ name: siteConfig.name, url: siteConfig.links.github }],
   creator: siteConfig.name,
-  keywords: ["Hammad Khan", "Writer", "Marketer", "Artist", "Portfolio", "Web Development"],
+  keywords: ["Hammad Khan", "Software Engineer", "AI", "Machine Learning", "Web Development", "Portfolio"],
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
-    title: `${siteConfig.name} | Writer, Marketer, Artist`,
+    title: `${siteConfig.name} | Software Engineer`,
     description: siteConfig.description,
     siteName: `${siteConfig.name} Portfolio`,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | Writer, Marketer, Artist`,
+    title: `${siteConfig.name} | Software Engineer`,
     description: siteConfig.description,
   },
   robots: {

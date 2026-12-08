@@ -8,7 +8,6 @@ import { ArrowDown } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import {
   ScrollProgress,
-  TextMaskReveal,
   Tilt3D,
   CurvedReveal,
 } from "@/components/animations";
@@ -186,7 +185,7 @@ export function Hero() {
                 custom={0.82}
                 className="mx-auto mt-5 max-w-[20rem] font-type text-[0.62rem] uppercase leading-5 tracking-[0.12em] text-ink-soft sm:text-xs lg:mx-0"
               >
-                Building scalable systems &amp; thoughtful digital experiences.
+                Engineering Thoughtful Systems. Crafting Meaningful Experiences.
               </motion.p>
 
               <motion.div

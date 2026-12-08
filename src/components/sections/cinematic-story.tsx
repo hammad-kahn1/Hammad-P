@@ -26,7 +26,7 @@ const chapterTargets = {
   contact: 0.9,
 } as const;
 
-const chapterNames = ["Opening", "The maker", "The toolkit", "Selected work", "Next chapter"];
+const chapterNames = ["Opening", "About", "Skills", "Projects", "Contact"];
 const compactLandscapeQuery = "(max-height: 500px) and (orientation: landscape)";
 
 function subscribeToCompactLandscape(onChange: () => void) {
@@ -225,13 +225,11 @@ export function CinematicStory() {
           >
             <div className="cinema-content cinema-intro">
               <div className="cinema-intro-copy">
-                <p className="paper-label text-rust">A portfolio in five acts · 2026</p>
-                <h1 className="cinema-title">
-                  The work
+                <p className="paper-label text-rust">A Portfolio in Five Acts.</p>
+                <h1 className="cinema-title" aria-label="The Work of Hammad Khan.">
+                  The Work
                   <br />
-                  <span>of Hammad</span>
-                  <br />
-                  Khan<span className="cinema-title-period">.</span>
+                  <span>of Hammad Khan.</span>
                 </h1>
                 <p className="cinema-deck">
                   {siteConfig.tagline}
@@ -273,24 +271,24 @@ export function CinematicStory() {
           >
             <div className="cinema-content">
               <div className="cinema-scene-heading">
-                <p className="paper-label text-rust">01 / The maker</p>
+                <p className="paper-label text-rust">Act 01 — About</p>
                 <h2 className="cinema-heading">
-                  A little code.
+                  A Little Code.
                   <br />
-                  <span>A lot of intent.</span>
+                  <span>A Lot of Intent.</span>
                 </h2>
                 <p className="cinema-deck max-w-2xl">
-                  I&apos;m {siteConfig.name} — a full-stack engineer with a background in
-                  writing, design, marketing and applied machine learning. I care about
-                  how things work, and how they make people feel.
+                  I&apos;m {siteConfig.name}, a software engineer combining technical
+                  thinking, creative vision and purposeful execution to build scalable
+                  systems and meaningful digital experiences.
                 </p>
               </div>
               <div className="cinema-about-lower">
                 <div className="cinema-about-note">
                   <span className="paper-label text-rust">The point of view</span>
                   <p>
-                    Start with the story. Build the structure. Refine the details until
-                    the whole thing reads as one deliberate piece.
+                    Start with the problem. Shape the system. Refine the experience
+                    until every part serves a clear purpose.
                   </p>
                 </div>
                 <div className="cinema-timeline" id="journey">
@@ -318,11 +316,11 @@ export function CinematicStory() {
           >
             <div className="cinema-content">
               <div className="cinema-scene-heading cinema-skills-heading">
-                <p className="paper-label text-rust">02 / The toolkit</p>
+                <p className="paper-label text-rust">Act 02 — Skills</p>
                 <h2 className="cinema-heading">
-                  Different tools.
+                  Different Tools.
                   <br />
-                  <span>One point of view.</span>
+                  <span>One Point of View.</span>
                 </h2>
               </div>
               <div className="cinema-skills-grid">
@@ -355,11 +353,11 @@ export function CinematicStory() {
             <div className="cinema-content cinema-projects-content">
               <div className="cinema-projects-heading">
                 <div>
-                  <p className="paper-label text-rust">03 / Selected work</p>
+                  <p className="paper-label text-rust">Act 03 — Projects</p>
                   <h2 className="cinema-heading">
                     Built to
                     <br />
-                    <span>mean something.</span>
+                    <span>Mean Something.</span>
                   </h2>
                 </div>
                 <p className="cinema-projects-hint paper-label">
@@ -422,15 +420,15 @@ export function CinematicStory() {
             <div className="cinema-content cinema-contact">
               <div className="cinema-contact-mark" aria-hidden="true">H</div>
               <div className="cinema-contact-copy">
-                <p className="paper-label text-rust">04 / The next chapter</p>
+                <p className="paper-label text-rust">Act 04 — Contact</p>
                 <h2 className="cinema-title">
-                  Let&apos;s make
+                  Let&apos;s Make
                   <br />
-                  <span>it matter.</span>
+                  <span>It Matter.</span>
                 </h2>
                 <p className="cinema-deck max-w-xl">
-                  Have a project, a story or an idea that needs both structure and
-                  personality? I&apos;d like to hear about it.
+                  Have a problem worth solving or an idea ready to take shape?
+                  Let&apos;s turn thoughtful intent into useful, memorable work.
                 </p>
                 <div className="cinema-contact-links">
                   <Link href={siteConfig.links.github} target="_blank" rel="noreferrer">
@@ -477,8 +475,8 @@ export function CinematicStory() {
       >
         <div className="cinema-guide-card">
           <div className="cinema-guide-copy">
-            <p className="paper-label text-rust">05 / Post-credits</p>
-            <h2>Want another way through?</h2>
+            <p className="paper-label text-rust">Act 05 — AI Portfolio Guide</p>
+            <h2>Want Another Way Through?</h2>
             <p>
               Ask Hammad&apos;s portfolio guide to find a project, explore a skill, or
               get to know the thinking behind the work.
